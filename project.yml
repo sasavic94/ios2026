@@ -1,0 +1,24 @@
+
+name: AlAmiraTally
+options:
+  bundleIdPrefix: com.mustafa
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+targets:
+  AlAmiraTally:
+    type: application
+    platform: iOS
+    sources:
+      - AlAmiraTally.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mustafa.AlAmiraTally
+        PRODUCT_NAME: AlAmiraTally
+        INFOPLIST_KEY_CFBundleDisplayName: AlAmiraTally
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
