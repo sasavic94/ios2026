@@ -1,7 +1,7 @@
 
 workflows:
-  ios-build:
-    name: AlAmiraTally iOS Build
+  ios-ipa-build:
+    name: AlAmiraTally IPA Build
     max_build_duration: 60
     instance_type: mac_mini_m2
 
@@ -11,26 +11,31 @@ workflows:
     scripts:
       - name: Install XcodeGen
         script: |
-          if ! command -v xcodegen >/dev/null 2>&1; then
-            brew install xcodegen
-          fi
+          brew install xcodegen
 
       - name: Generate Xcode project
         script: |
           xcodegen generate
 
-      - name: Build iOS Simulator app
+      - name: Build iOS device app
         script: |
           xcodebuild \
             -project AlAmiraTally.xcodeproj \
             -scheme AlAmiraTally \
-            -sdk iphonesimulator \
+            -sdk iphoneos \
             -configuration Release \
-            -destination 'generic/platform=iOS Simulator' \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Package IPA
+        script: |
+          mkdir -p build/ipa/Payload
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/AlAmiraTally.app build/ipa/Payload/
+          cd build/ipa
+          zip -r AlAmiraTally.ipa Payload
+
     artifacts:
-      - build/DerivedData/Build/Products/Release-iphonesimulator/*.app
+      - build/ipa/*.ipa
       - build/DerivedData/Logs/**/*.log
